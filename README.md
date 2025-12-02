@@ -10,6 +10,8 @@ En éste proyecto se implementó un compilador con sus o etapas (análisis léxi
 
 Para generar el lexer y el parser se usaron flex y bison respectivamente.
 
+**NOTA:** En este repositorio se incluyen un archivo `mandelbrot.pidme`, que es un ejemplo de código en pidme para dibujar el fractal de Mandelbrot y `pascal.pidme`, el cual es el programa requerido para la entrega del proyecto, el cual dibuja el fractal de pascal.
+
 ## Estructura del proyecto
 El proyecto del compilador consiste en los siguientes archivos:
 
