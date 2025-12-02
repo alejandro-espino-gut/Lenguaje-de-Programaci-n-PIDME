@@ -1,0 +1,172 @@
+// Fractal de Pascal
+// Teclas: W/S o Flechas para aumentar o disminuir los renglones en un pixel
+
+print "Fractal de Pascal";
+print "Usa las flechas Arriba/Abajo o W/S para ajustar el zoom";
+
+//  Pantalla 
+var int anchoPantalla;
+var int altoPantalla;
+anchoPantalla = 64;
+altoPantalla = 64;
+
+var int centroPantallaX;
+centroPantallaX = anchoPantalla / 2;
+
+var int totalFilas;
+totalFilas = 16;  // Cantidad inicial de filas a dibujar
+
+//  Entrada (Teclado) 
+var int teclaArriba;
+var int teclaAbajo;
+var int teclaW;
+var int teclaS;
+var int entradaRecibida; 
+
+// Variables para el Algoritmo 
+var int filaActual;      
+var int columna;         
+var int iterador;        
+var int coeficiente;     
+var int inicioFilaX;     
+var int dibujarX;        
+var int dibujarY;        
+
+var int numeradorTemp;   
+var int productoTemp;    
+var int barridoX;        
+var int barridoY;        
+
+// DIBUJADO INICIAL (Antes de entrar al bucle)
+
+filaActual = 0;
+while (filaActual < totalFilas) {
+    // Calculamos dónde empieza a dibujarse esta fila para que quede centrada
+    inicioFilaX = centroPantallaX - filaActual;
+    
+    columna = 0;
+    while (columna <= filaActual) {
+        
+        // Calcula C(n, k) paso a paso 
+        coeficiente = 1;
+        iterador = 0;
+        while (iterador < columna) {
+            numeradorTemp = filaActual - iterador;
+            productoTemp = coeficiente * numeradorTemp;
+            numeradorTemp = iterador + 1;
+            coeficiente = productoTemp / numeradorTemp;
+            iterador = iterador + 1;
+        }
+
+        //Si es impar, dibujamos un pixel 
+        if ((coeficiente % 2) != 0) {
+            dibujarX = inicioFilaX + (2 * columna);
+            dibujarY = filaActual;
+            
+            // Verificación de seguridad para no dibujar fuera de pantalla
+            if (dibujarX >= 0 && dibujarX < anchoPantalla && dibujarY >= 0 && dibujarY < altoPantalla) {
+                pixel dibujarX, dibujarY, 1;
+            }
+        }
+        columna = columna + 1;
+    }
+    filaActual = filaActual + 1;
+}
+
+// CICLO PRINCIPAL 
+while (1) {
+
+    // 1. Reiniciar estados de teclas
+    teclaArriba = 0;
+    teclaAbajo = 0;
+    teclaW = 0;
+    teclaS = 0;
+
+    entradaRecibida = 0;
+
+    // 2. Esperar input del usuario 
+    while (entradaRecibida == 0) {
+        key 0, teclaArriba;  
+        key 1, teclaAbajo;   
+        key 4, teclaW;
+        key 5, teclaS;       
+
+        // Lógica de aumentar filas 
+        if (teclaArriba != 0) {
+            if (totalFilas < altoPantalla) {
+                totalFilas = totalFilas + 1;
+            }
+            entradaRecibida = 1;
+        }
+        if (teclaW != 0) {
+            if (totalFilas < altoPantalla) {
+                totalFilas = totalFilas + 1;
+            }
+            entradaRecibida = 1;
+        }
+
+        // Lógica de disminuir filas 
+        if (teclaAbajo != 0) {
+            if (totalFilas > 1) {
+                totalFilas = totalFilas - 1;
+            }
+            entradaRecibida = 1;
+        }
+        if (teclaS != 0) {
+            if (totalFilas > 1) {
+                totalFilas = totalFilas - 1;
+            }
+            entradaRecibida = 1;
+        }
+    }
+
+    if (totalFilas < 1) totalFilas = 1;
+    if (totalFilas > altoPantalla) totalFilas = altoPantalla;
+
+    print "Filas: ";
+    print totalFilas;
+
+    // Limpiar Pantalla
+    barridoY = 0;
+    while (barridoY < altoPantalla) {
+        barridoX = 0;
+        while (barridoX < anchoPantalla) {
+            pixel barridoX, barridoY, 0;
+            barridoX = barridoX + 1;
+        }
+        barridoY = barridoY + 1;
+    }
+
+    // Fractal con nuevo número de filas
+    filaActual = 0;
+    while (filaActual < totalFilas) {
+        inicioFilaX = centroPantallaX - filaActual;
+        
+        columna = 0;
+        while (columna <= filaActual) {
+            
+            // recálculo del coeficiente
+            coeficiente = 1;
+            iterador = 0;
+            while (iterador < columna) {
+                numeradorTemp = filaActual - iterador;
+                productoTemp = coeficiente * numeradorTemp;
+                numeradorTemp = iterador + 1;
+                coeficiente = productoTemp / numeradorTemp;
+                iterador = iterador + 1;
+            }
+
+            // dibujar si es impar
+            if ((coeficiente % 2) != 0) {
+                dibujarX = inicioFilaX + (2 * columna);
+                dibujarY = filaActual;
+                
+                if (dibujarX >= 0 && dibujarX < anchoPantalla && dibujarY >= 0 && dibujarY < altoPantalla) {
+                    pixel dibujarX, dibujarY, 1;
+                }
+            }
+            columna = columna + 1;
+        }
+        filaActual = filaActual + 1;
+    }
+}

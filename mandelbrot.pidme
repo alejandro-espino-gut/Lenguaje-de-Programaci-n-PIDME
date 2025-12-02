@@ -1,0 +1,96 @@
+print "Iniciando Mandelbrot...";
+
+// Constantes de configuración
+var int maxIteraciones;
+maxIteraciones = 20;
+
+var float xMin;
+var float xEscala;
+var float yMin;
+var float yEscala;
+
+xMin = -2.0;
+xEscala = 0.046875;
+yMin = -1.5;
+yEscala = 0.046875;
+
+// Variables para coordenadas de pantalla (ciclos)
+var int x;
+var int y;
+
+// Variables matemáticas (Números complejos: Z = Z^2 + C)
+var float cReal;    // Parte Real de C
+var float cImag;    // Parte Imaginaria de C
+var float zReal;    // Parte Real de Z
+var float zImag;    // Parte Imaginaria de Z
+var float zRealCuad; // Z Real al cuadrado
+var float zImagCuad; // Z Imaginaria al cuadrado
+var float tempReal;  // Variable temporal para el cálculo
+var float magnitud;  // Distancia desde el origen
+var int iteracionActual;
+
+// Limpiar pantalla (pintar fondo negro)
+y = 0;
+while (y < 64) {
+    x = 0;
+    while (x < 64) {
+        pixel x, y, 0; // Color 0 = Negro
+        x = x + 1;
+    }
+    y = y + 1;
+}
+
+// Ciclo principal (Eje Y)
+y = 0;
+while (y < 64) {
+    // Mapear coordenada Y de pantalla a coordenada imaginaria del plano
+    cImag = y * yEscala;
+    cImag = cImag + yMin;
+
+    // Ciclo principal (Eje X)
+    x = 0;
+    while (x < 64) {
+        // Mapear coordenada X de pantalla a coordenada real del plano
+        cReal = x * xEscala;
+        cReal = cReal + xMin;
+
+        // Inicializar Z en 0
+        zReal = 0.0;
+        zImag = 0.0;
+        iteracionActual = 0;
+
+        // Ciclo de iteración de Mandelbrot
+        while (iteracionActual < maxIteraciones) {
+            zRealCuad = zReal * zReal;
+            zImagCuad = zImag * zImag;
+
+            // Verificar si tiene magnitud > 4
+            magnitud = zRealCuad + zImagCuad;
+
+            if (magnitud > 4.0) {
+                // Si escapa, pintamos el pixel (blanco/color 1)
+                pixel x, y, 1;
+                // Forzamos la salida del ciclo
+                iteracionActual = maxIteraciones;
+            } else {
+                // Calcular nueva parte real: (a^2 - b^2) + c
+                tempReal = zRealCuad - zImagCuad;
+                tempReal = tempReal + cReal;
+
+                // Calcular nueva parte imaginaria: (2ab) + c
+                zImag = zReal * zImag;
+                zImag = zImag + zImag; // Multiplicar por 2 sumando a sí mismo
+                zImag = zImag + cImag;
+
+                // Actualizar parte real
+                zReal = tempReal;
+
+                iteracionActual = iteracionActual + 1;
+            }
+        }
+        x = x + 1;
+    }
+    y = y + 1;
+}
+
+print "Proceso Completado.";
